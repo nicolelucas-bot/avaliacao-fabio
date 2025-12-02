@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Guia Básico de JavaScript</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f3;
+            color: #333;
+            display: flex;
+        }
+
+
+        nav {
+            width: 220px;
+            background: #852f2f;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            position: fixed;
+            left: 0;
+            top: 0;
+        }
+
+        nav h2 {
+            color: #fff;
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        nav a {
+            display: block;
+            background: #943131;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            background: #a14242;
+        }
+
+
+        .content {
+            margin-left: 240px;
+            padding: 20px;
+            width: calc(100% - 240px);
+        }
+
+        header {
+            background: #943131;
+            color: white;
+            padding: 25px;
+            font-size: 26px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+
+        section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #0001;
+        }
+
+        section h2 {
+            margin-top: 0;
+            color: #943131;
+        }
+
+        pre {
+            background: #f1f1f1;
+            padding: 12px;
+            border-left: 4px solid #943131;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        textarea {
+            width: 100%;
+            height: 90px;
+            margin-top: 8px;
+            padding: 8px;
+            font-family: monospace;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 130px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-top: 8px;
+        }
+
+        button {
+            background: #943131;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            background: #943131;
+        }
+
+
+        @media (max-width: 768px) {
+            nav {
+                position: static;
+                width: 100%;
+                min-height: auto;
+            }
+
+            .content {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+    </style>
+
+    <script>
+        function runCode(id) {
+            const code = document.getElementById("code-" + id).value;
+            const output = document.getElementById("output-" + id);
+
+            output.srcdoc = `
+                <html>
+                <body style='font-family: Arial; padding: 10px'>
+                    <script>
+                        try { ${code} }
+                        catch(e){ document.body.innerHTML = "<b style='color:red'>Erro: " + e.message + "</b>"; }
+                    <\/script>
+                </body>
+                </html>
+            `;
+        }
+    </script>
+</head>
+
+<body>
+
+<nav>
+    <h2>Conteúdo</h2>
+    <a href="#variaveis">Variáveis</a>
+    <a href="#arrays">Arrays</a>
+    <a href="#matematicos">Matemática</a>
+    <a href="#relacionais">Comparações</a>
+    <a href="#logicos">Lógicos</a>
+    <a href="#ifelse">If / Else</a>
+    <a href="#switch">Switch</a>
+    <a href="#while">While</a>
+    <a href="#for">For</a>
+    <a href="#dowhile">Do While</a>
+    <a href="#foreach">ForEach</a>
+    <a href="#funcoes">Funções</a>
+</nav>
+
+<div class="content">
+
+<header>Guia Básico de Lógica com JavaScript</header>
+
+<section id="variaveis">
+    <h2>Variáveis</h2>
+    <p>Servem para guardar informações.</p>
+
+    <ul>
+        <li><b>let</b> — pode alterar</li>
+        <li><b>const</b> — valor fixo</li>
+    </ul>
+
+    <pre>let nome = "Ana";
+let idade = 20;
+const cidade = "SP";</pre>
+
+    <textarea id="code-1">let nome = "Maria";
+document.body.innerHTML = "Olá, " + nome;</textarea>
+    <button onclick="runCode(1)">Executar</button>
+    <iframe id="output-1"></iframe>
+</section>
+
+<!-- =========================== -->
+<section id="arrays">
+    <h2>Arrays</h2>
+    <p>São listas de valores.</p>
+
+    <pre>let frutas = ["Maçã", "Banana", "Pera"];</pre>
+
+    <textarea id="code-2">let lista = ["A", "B", "C"];
+document.body.textContent = lista.join(" - ");</textarea>
+    <button onclick="runCode(2)">Executar</button>
+    <iframe id="output-2"></iframe>
+</section>
+
+<section id="matematicos">
+    <h2>Operadores Matemáticos</h2>
+    <p>Usados para contas.</p>
+
+    <pre>+ somar
+- subtrair
+* multiplicar
+/ dividir
+% resto</pre>
+
+    <textarea id="code-3">let r = 10 * 2;
+document.body.textContent = r;</textarea>
+    <button onclick="runCode(3)">Executar</button>
+    <iframe id="output-3"></iframe>
+</section>
+
+<section id="relacionais">
+    <h2>Comparações</h2>
+    <p>Retornam verdadeiro ou falso.</p>
+
+    <pre>> maior
+< menor
+>= maior ou igual
+=== igual e mesmo tipo</pre>
+
+    <textarea id="code-4">let x = 10;
+document.body.textContent = x > 5;</textarea>
+    <button onclick="runCode(4)">Executar</button>
+    <iframe id="output-4"></iframe>
+</section>
+
+<section id="logicos">
+    <h2>Operadores Lógicos</h2>
+    <p>Usados para juntar condições.</p>
+
+    <pre>&& (e)
+|| (ou)
+! (não)</pre>
+
+    <textarea id="code-5">let idade = 20;
+let temCNH = true;
+document.body.textContent = idade >= 18 && temCNH;</textarea>
+    <button onclick="runCode(5)">Executar</button>
+    <iframe id="output-5"></iframe>
+</section>
+
+<section id="ifelse">
+    <h2>If / Else</h2>
+    <p>Usado para decisões.</p>
+
+    <textarea id="code-6">let n = 10;
+if(n % 2 === 0){
+    document.body.textContent = "Par";
+}else{
+    document.body.textContent = "Ímpar";
+}</textarea>
+    <button onclick="runCode(6)">Executar</button>
+    <iframe id="output-6"></iframe>
+</section>
+
+<section id="switch">
+    <h2>Switch</h2>
+    <p>Quando há várias opções.</p>
+
+    <textarea id="code-7">let cor = "azul";
+switch(cor){
+    case "vermelho": document.body.textContent = "Cor quente"; break;
+    case "azul": document.body.textContent = "Cor fria"; break;
+    default: document.body.textContent = "Outra cor";
+}</textarea>
+    <button onclick="runCode(7)">Executar</button>
+    <iframe id="output-7"></iframe>
+</section>
+
+<section id="while">
+    <h2>While</h2>
+    <p>Repete enquanto for verdade.</p>
+
+    <textarea id="code-8">let i = 1;
+let r = "";
+while(i <= 5){
+    r += i + " ";
+    i++;
+}
+document.body.textContent = r;</textarea>
+    <button onclick="runCode(8)">Executar</button>
+    <iframe id="output-8"></iframe>
+</section>
+
+<section id="for">
+    <h2>For</h2>
+    <p>Usado quando sabemos quantas vezes repetir.</p>
+
+    <textarea id="code-9">let r = "";
+for(let i = 0; i < 5; i++){
+    r += i + " ";
+}
+document.body.textContent = r;</textarea>
+    <button onclick="runCode(9)">Executar</button>
+    <iframe id="output-9"></iframe>
+</section>
+
+<section id="dowhile">
+    <h2>Do While</h2>
+    <p>Executa ao menos uma vez.</p>
+
+    <textarea id="code-10">let i = 1;
+let r = "";
+do {
+    r += i + " ";
+    i++;
+} while(i <= 5);
+document.body.textContent = r;</textarea>
+    <button onclick="runCode(10)">Executar</button>
+    <iframe id="output-10"></iframe>
+</section>
+
+<section id="foreach">
+    <h2>ForEach</h2>
+    <p>Percorre itens de um array.</p>
+
+    <textarea id="code-11">let lista = ["A","B","C"];
+let r = "";
+lista.forEach(item => r += item + " ");
+document.body.textContent = r;</textarea>
+    <button onclick="runCode(11)">Executar</button>
+    <iframe id="output-11"></iframe>
+</section>
+
+<section id="funcoes">
+    <h2>Funções</h2>
+    <p>Blocos reutilizáveis de código.</p>
+
+    <textarea id="code-12">function soma(a, b){
+    return a + b;
+}
+document.body.textContent = soma(5, 7);</textarea>
+    <button onclick="runCode(12)">Executar</button>
+    <iframe id="output-12"></iframe>
+</section>
+
+</div>
+
+</body>
+</html>
